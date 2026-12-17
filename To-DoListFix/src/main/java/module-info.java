@@ -5,6 +5,8 @@ module com.rplbo.ukdw.todolistfix {
     requires java.sql;
     requires jbcrypt;
     requires java.prefs;
+    requires com.anthropic.core;
+    requires com.anthropic.client.okhttp;
 
 
     opens com.rplbo.ukdw.todolistfix to javafx.fxml;
