@@ -138,7 +138,7 @@ public class ToDoListController implements Initializable {
                     .collect(Collectors.toList());
 
             if (tugasUntukDitampilkanDiHome.isEmpty()) {
-                vboxDaftarSemuaTugas.getChildren().add(new Label("Tidak ada tugas aktif."));
+                vboxDaftarSemuaTugas.getChildren().add(emptyLabel("Tidak ada tugas aktif."));
                 vboxDaftarSemuaTugas.setOpacity(0.5);
                 vboxDaftarSemuaTugas.setAlignment(Pos.CENTER);
             } else {
@@ -186,7 +186,7 @@ public class ToDoListController implements Initializable {
             System.out.println("[ToDoListController] Jumlah tugas prioritas ditemukan untuk ringkasan: " + summaryTasks.size());
 
             if (summaryTasks.isEmpty()) {
-                Label placeholder = new Label("Tidak ada tugas prioritas aktif.");
+                Label placeholder = emptyLabel("Tidak ada tugas prioritas aktif.");
                 placeholder.setPadding(new Insets(5));
                 placeholder.setOpacity(0.5);
                 vboxRingkasanPrioritas.setAlignment(Pos.CENTER);
@@ -206,10 +206,10 @@ public class ToDoListController implements Initializable {
         } catch (SQLException e) {
             e.printStackTrace();
             showAlert(Alert.AlertType.ERROR, "DB Error Prioritas", "Gagal memuat tugas prioritas: " + e.getMessage());
-            vboxRingkasanPrioritas.getChildren().add(new Label("Error DB memuat prioritas."));
+            vboxRingkasanPrioritas.getChildren().add(emptyLabel("Error DB memuat prioritas."));
         } catch (Exception e) {
             e.printStackTrace();
-            vboxRingkasanPrioritas.getChildren().add(new Label("Error umum memuat prioritas."));
+            vboxRingkasanPrioritas.getChildren().add(emptyLabel("Error umum memuat prioritas."));
         }
     }
 
@@ -246,11 +246,12 @@ public class ToDoListController implements Initializable {
         for (int day = 1; day <= daysInMonth; day++) {
             VBox dayCell = new VBox();
             dayCell.setPrefSize(40, 40);
-            dayCell.setAlignment(Pos.TOP_CENTER);
+            dayCell.setAlignment(Pos.CENTER);
             dayCell.setPadding(new Insets(2));
+            dayCell.getStyleClass().add("cal-day");
 
             Label lblTgl = new Label(String.valueOf(day));
-            lblTgl.setStyle("-fx-font-size: 9px; -fx-font-weight: bold;");
+            lblTgl.getStyleClass().add("cal-day-num");
 
             HBox eventBox = new HBox(2);
             eventBox.setAlignment(Pos.CENTER);
@@ -270,12 +271,16 @@ public class ToDoListController implements Initializable {
             }
 
             if (adaTugasHariIni) {
-                Circle circleBiru = new Circle(2, Color.DODGERBLUE);
+                Circle circleBiru = new Circle(2.5, Color.DODGERBLUE);
                 eventBox.getChildren().add(circleBiru);
+                dayCell.getStyleClass().add("has-task");
             }
             if (adaTugasPrioritasHariIni) {
-                Circle circleOranye = new Circle(2, Color.ORANGE);
+                Circle circleOranye = new Circle(2.5, Color.web("#F59E0B"));
                 eventBox.getChildren().add(circleOranye);
+            }
+            if (currentDateOfCell.equals(LocalDate.now())) {
+                dayCell.getStyleClass().add("today");
             }
 
             dayCell.getChildren().addAll(lblTgl, eventBox);
@@ -289,12 +294,14 @@ public class ToDoListController implements Initializable {
     }
   
     private HBox buatBarisTugas(Task tugas, int nomor) {
-        HBox hboxBaris = new HBox(5);
+        HBox hboxBaris = new HBox(8);
         hboxBaris.setAlignment(Pos.CENTER_LEFT);
-        hboxBaris.setPadding(new Insets(2, 0, 2, 8));
+        hboxBaris.getStyleClass().add("list-row");
+        if (tugas.isPrioritas()) hboxBaris.getStyleClass().add("priority");
 
         Label lblNo = new Label(nomor + ".");
         lblNo.setMinWidth(20);
+        lblNo.getStyleClass().add("list-row-no");
 
         Node priorityNode;
         if (tugas.isPrioritas()) {
@@ -321,9 +328,11 @@ public class ToDoListController implements Initializable {
         }
 
         Label lblJudul = new Label(tugas.getJudul());
-        lblJudul.setMaxWidth(150);
+        lblJudul.setMaxWidth(Double.MAX_VALUE);
+        HBox.setHgrow(lblJudul, Priority.ALWAYS);
         lblJudul.setEllipsisString("...");
         lblJudul.setWrapText(false);
+        lblJudul.getStyleClass().add("list-row-title");
 
         hboxBaris.getChildren().addAll(lblNo, priorityNode, lblJudul);
         return hboxBaris;
@@ -349,14 +358,16 @@ public class ToDoListController implements Initializable {
     }
 
     private HBox buatBarisKategori(Kategori kategori, int nomor) {
-        HBox hboxBaris = new HBox(5);
+        HBox hboxBaris = new HBox(10);
         hboxBaris.setAlignment(Pos.CENTER_LEFT);
-        Label lblNo = new Label(nomor + ".");
-        lblNo.setMinWidth(25);
-        HBox.setMargin(lblNo, new Insets(0,0,0,8));
+        hboxBaris.getStyleClass().add("list-row");
+        Region dot = new Region();
+        dot.getStyleClass().addAll("dot", "dot-" + ((nomor - 1) % 6));
         Label lblNama = new Label(kategori.getNamaKategori());
+        lblNama.getStyleClass().add("list-row-title");
+        lblNama.setMaxWidth(Double.MAX_VALUE);
         HBox.setHgrow(lblNama, Priority.ALWAYS);
-        hboxBaris.getChildren().addAll(lblNo, lblNama);
+        hboxBaris.getChildren().addAll(dot, lblNama);
         return hboxBaris;
     }
 
@@ -375,20 +386,27 @@ public class ToDoListController implements Initializable {
                     vboxRingkasanKategori.getChildren().add(buatBarisKategori(kategori, nomor++));
                 }
             } else {
-                vboxRingkasanKategori.getChildren().add(new Label("Tidak ada kategori."));
+                vboxRingkasanKategori.getChildren().add(emptyLabel("Tidak ada kategori."));
                 vboxRingkasanKategori.setOpacity(0.5);
                 vboxRingkasanKategori.setAlignment(Pos.CENTER);
             }
         } catch (SQLException e) {
             e.printStackTrace();
-            vboxRingkasanKategori.getChildren().add(new Label("Error memuat kategori."));
+            vboxRingkasanKategori.getChildren().add(emptyLabel("Error memuat kategori."));
         }
+    }
+
+    private Label emptyLabel(String text) {
+        Label label = new Label(text);
+        label.setWrapText(true);
+        label.getStyleClass().add("empty-state");
+        return label;
     }
 
     private void tampilkanPesanLogin(VBox container, String message) {
         if (container != null) {
             container.getChildren().clear();
-            Label lblLogin = new Label(message);
+            Label lblLogin = emptyLabel(message);
             lblLogin.setPadding(new Insets(10));
             container.getChildren().add(lblLogin);
         }
@@ -488,7 +506,7 @@ public class ToDoListController implements Initializable {
     @FXML private void handleKategoriClick(MouseEvent event) { loadScene("kategori.fxml"); }
     @FXML private void handlePrioritasClick(MouseEvent event) { loadScene("prioritas.fxml"); }
     @FXML private void handleLogoutClick(MouseEvent event) {
-        SessionHelper.clearUserId();
+        SessionHelper.clearUserId(); AgentSession.clear();
         try {
             ToDoListApplication.setRoot("login", "Login", false);
         } catch (IOException e) {
@@ -498,4 +516,8 @@ public class ToDoListController implements Initializable {
     }
     @FXML private void handleTambahTugasClick(MouseEvent event) { loadScene("tambahtugas.fxml"); }
     @FXML private void handleTambahKategoriClick(MouseEvent event) { loadScene("formkategori.fxml"); }
+
+    @FXML private void handleAgentClick(javafx.scene.input.MouseEvent event) { ShellSupport.agent(); }
+
+    @FXML private void handleLogClick(javafx.scene.input.MouseEvent event) { ShellSupport.activity(); }
 }
