@@ -2,11 +2,13 @@ package com.rplbo.ukdw.todolistfix.util;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
 public class DatabaseUtil {
-    private static final String DB_URL = "jdbc:sqlite:UserDB.sqlite";
+    // Bisa diganti lewat -Dpinnacle.db.url=... (misalnya untuk pengujian dengan database sementara)
+    private static final String DB_URL = System.getProperty("pinnacle.db.url", "jdbc:sqlite:UserDB.sqlite");
 
     static {
         try {
@@ -23,8 +25,16 @@ public class DatabaseUtil {
     }
 
     public static void initializeDatabase() {
-        try (Connection conn = getConnection();
-             Statement stmt = conn.createStatement()) {
+        try (Connection conn = getConnection()) {
+            initializeDatabase(conn);
+        } catch (SQLException e) {
+            System.err.println("Database initialization failed: " + e.getMessage());
+            throw new RuntimeException("Database initialization failed", e);
+        }
+    }
+
+    public static void initializeDatabase(Connection conn) throws SQLException {
+        try (Statement stmt = conn.createStatement()) {
 
             stmt.execute("PRAGMA foreign_keys = ON");
 
@@ -59,10 +69,46 @@ public class DatabaseUtil {
                             ")"
             );
 
+            // ===== Pinnacle Gig: kategori diperluas jadi proyek klien, task punya estimasi jam =====
+            addColumnIfMissing(conn, "kategori", "client_name", "TEXT");
+            addColumnIfMissing(conn, "kategori", "fee", "INTEGER");
+            addColumnIfMissing(conn, "kategori", "revisi_kuota", "INTEGER");
+            addColumnIfMissing(conn, "kategori", "scope_json", "TEXT");
+            addColumnIfMissing(conn, "task", "estimasi_jam", "REAL");
+
+            // ===== Audit log semua aksi agen =====
+            stmt.execute(
+                    "CREATE TABLE IF NOT EXISTS agent_log (" +
+                            "  id         INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                            "  run_id     TEXT, " +
+                            "  user_id    INTEGER NOT NULL, " +
+                            "  tool_name  TEXT NOT NULL, " +
+                            "  risk       TEXT NOT NULL, " +
+                            "  input_json TEXT, " +
+                            "  summary    TEXT, " +
+                            "  status     TEXT NOT NULL, " + // REJECTED/EXECUTED/FAILED/UNDONE
+                            "  result     TEXT, " +
+                            "  undo_json  TEXT, " +   // kondisi sebelum aksi, untuk tombol Undo
+                            "  created_at TEXT NOT NULL, " +
+                            "  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE" +
+                            ")"
+            );
+
+            addColumnIfMissing(conn, "agent_log", "undo_json", "TEXT");
+
             System.out.println("SQLite database initialized successfully");
-        } catch (SQLException e) {
-            System.err.println("Database initialization failed: " + e.getMessage());
-            throw new RuntimeException("Database initialization failed", e);
+        }
+    }
+
+    private static void addColumnIfMissing(Connection conn, String table, String column, String type) throws SQLException {
+        try (Statement st = conn.createStatement();
+             ResultSet rs = st.executeQuery("PRAGMA table_info(" + table + ")")) {
+            while (rs.next()) {
+                if (column.equalsIgnoreCase(rs.getString("name"))) return;
+            }
+        }
+        try (Statement st = conn.createStatement()) {
+            st.execute("ALTER TABLE " + table + " ADD COLUMN " + column + " " + type);
         }
     }
 }
