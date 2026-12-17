@@ -36,3 +36,11 @@ build/
 
 ### Mac OS ###
 .DS_Store
+### Data lokal & crash log (jangan di-commit) ###
+*.sqlite
+*.sqlite-journal
+*.db
+hs_err_pid*.log
+replay_pid*.log
+out/
+config.properties

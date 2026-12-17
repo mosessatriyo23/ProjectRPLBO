@@ -1,5 +1,8 @@
 package com.rplbo.ukdw.todolistfix.util;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
@@ -7,8 +10,27 @@ import java.sql.SQLException;
 import java.sql.Statement;
 
 public class DatabaseUtil {
+    /** Lokasi data aplikasi: folder pengguna, supaya tetap bisa ditulis saat aplikasi diinstal. */
+    public static final Path DATA_DIR = Path.of(System.getProperty("user.home"), "PinnacleGig");
+    private static final Path DB_FILE = DATA_DIR.resolve("pinnacle.sqlite");
+    private static final Path LEGACY_DB = Path.of("UserDB.sqlite");
+
     // Bisa diganti lewat -Dpinnacle.db.url=... (misalnya untuk pengujian dengan database sementara)
-    private static final String DB_URL = System.getProperty("pinnacle.db.url", "jdbc:sqlite:UserDB.sqlite");
+    private static final String DB_URL = System.getProperty("pinnacle.db.url", defaultUrl());
+
+    private static String defaultUrl() {
+        try {
+            Files.createDirectories(DATA_DIR);
+            // Versi lama menyimpan database di folder kerja; bawa datanya sekali saat pertama pindah.
+            if (!Files.exists(DB_FILE) && Files.isRegularFile(LEGACY_DB)) {
+                Files.copy(LEGACY_DB, DB_FILE);
+                System.out.println("Database lama disalin ke " + DB_FILE);
+            }
+        } catch (IOException e) {
+            System.err.println("Tidak bisa menyiapkan folder data: " + e.getMessage());
+        }
+        return "jdbc:sqlite:" + DB_FILE.toAbsolutePath().toString().replace('\\', '/');
+    }
 
     static {
         try {
@@ -27,6 +49,10 @@ public class DatabaseUtil {
     public static void initializeDatabase() {
         try (Connection conn = getConnection()) {
             initializeDatabase(conn);
+            // Database baru (belum ada pengguna sama sekali) diisi akun dan data contoh.
+            if (!"false".equalsIgnoreCase(System.getProperty("pinnacle.demo"))) {
+                DemoData.seedIfEmpty(conn);
+            }
         } catch (SQLException e) {
             System.err.println("Database initialization failed: " + e.getMessage());
             throw new RuntimeException("Database initialization failed", e);
@@ -95,6 +121,15 @@ public class DatabaseUtil {
             );
 
             addColumnIfMissing(conn, "agent_log", "undo_json", "TEXT");
+
+            // PIN untuk menyetujui aksi EXTERNAL (disimpan sebagai hash bcrypt)
+            stmt.execute(
+                    "CREATE TABLE IF NOT EXISTS user_pin (" +
+                            "  user_id  INTEGER PRIMARY KEY, " +
+                            "  pin_hash TEXT NOT NULL, " +
+                            "  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE" +
+                            ")"
+            );
 
             System.out.println("SQLite database initialized successfully");
         }

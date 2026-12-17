@@ -1,187 +1,134 @@
 <div align="center">
 
-```
-██████╗ ██╗███╗   ██╗███╗   ██╗ █████╗  ██████╗██╗     ███████╗
-██╔══██╗██║████╗  ██║████╗  ██║██╔══██╗██╔════╝██║     ██╔════╝
-██████╔╝██║██╔██╗ ██║██╔██╗ ██║███████║██║     ██║     █████╗  
-██╔═══╝ ██║██║╚██╗██║██║╚██╗██║██╔══██║██║     ██║     ██╔══╝  
-██║     ██║██║ ╚████║██║ ╚████║██║  ██║╚██████╗███████╗███████╗
-╚═╝     ╚═╝╚═╝  ╚═══╝╚═╝  ╚═══╝╚═╝  ╚═╝ ╚═════╝╚══════╝╚══════╝
-```
+# Pinnacle Gig
 
-**A smart, AI-powered task management desktop app — built with JavaFX.**
+**Agen AI project manager untuk freelancer Indonesia: tempel chat klien, agen menyusun proyek, task, jadwal, dan penawaran harga, lalu kamu yang menyetujui.**
 
 ![Java](https://img.shields.io/badge/Java-17-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![JavaFX](https://img.shields.io/badge/JavaFX-17-0066CC?style=for-the-badge&logo=java&logoColor=white)
+![Claude](https://img.shields.io/badge/Claude-Opus_5.5-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
-![Maven](https://img.shields.io/badge/Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)
+
 </div>
 
 ---
 
-## 🍍 What is Pinnacle?
+## Masalah
 
-**Pinnacle** is a full-featured desktop task management application developed as part of the **Object-Oriented Software Engineering** course at **Universitas Kristen Duta Wacana (UKDW)**. It goes beyond a typical CRUD app — Pinnacle integrates **Groq AI** to help users analyze tasks, get productivity suggestions, and auto-detect priority.
+Freelancer kreatif dan digital di Indonesia menerima brief lewat WhatsApp: "logo + 5 feed IG, budget 2 juta, sebelum 20 Jan, revisi 2x". Dari satu chat itu mereka harus mencatat proyek, memecah pekerjaan, mengecek apakah minggu depan masih muat, menggeser pekerjaan lain, lalu membuat penawaran harga. Pekerjaan administrasi ini memakan waktu dan sering membuat jadwal bentrok.
 
-Built with a clean multi-layer architecture that strictly separates business logic, data access, and presentation — engineered for maintainability and extensibility.
+## Solusi
 
----
+Pinnacle Gig adalah aplikasi desktop dengan **agen AI (Claude)** yang mengerjakan semua langkah itu. Agen **tidak mengubah apa pun tanpa persetujuanmu**.
 
-## ✨ Features
+1. **Tempel brief.** Agen membaca chat klien dan mengekstrak klien, scope, fee, deadline, dan kuota revisi.
+2. **Agen merencanakan dan memeriksa.** Agen membuat rencana langkah, lalu membaca proyek, task, dan kapasitas mingguanmu lewat tool calling.
+3. **Agen mengusulkan.** Usulannya berupa proyek baru, sub-task dengan estimasi jam dan jeda sebelum deadline, pergeseran task yang bentrok, penawaran harga, dan draf email klien.
+4. **Kamu meninjau.** Setiap usulan tampil sebagai *diff* (baru / digeser / eksternal) yang bisa disetujui, diedit, atau ditolak.
+5. **Eksekusi aman.** Perubahan data dijalankan dalam satu transaksi. Dokumen untuk klien butuh PIN. Semua tercatat di Log Aktivitas dan bisa di-**Undo**.
 
-### 📋 Task Management
-- Create, edit, and delete tasks with title, description, deadline, and category
-- Real-time task status tracking (Active / Completed / Archived)
-- Priority flagging with visual indicators (⭐)
-- Persistent local storage via SQLite
+## Kriteria agentic AI
 
-### 🗂️ Category System
-- Create and manage custom task categories
-- Assign tasks to categories dynamically
-- Category-based task filtering and overview
-
-### 🤖 AI Assistant (Groq API)
-- **Task Analysis** — get smart suggestions on how to approach a task effectively
-- **Auto-Priority Detection** — AI recommends whether a task should be marked as priority
-- **Category Description Generator** — AI writes category descriptions based on the name
-- **Description Improver** — AI refines existing category descriptions
-
-### 📊 Dashboard & Overview
-- Home dashboard with task summary, priority ring, and category list
-- Interactive calendar with deadline markers
-- Real-time clock display
-
-### 🔐 Auth & Session
-- User registration and login
-- Session management with `SessionHelper`
-- Per-user data isolation
-
----
-
-## 🏗️ Architecture
-
-```
-src/
-├── controller/         # JavaFX controllers (UI logic)
-│   ├── ToDoListController.java
-│   ├── SemuaTugasController.java
-│   ├── KategoriController.java
-│   ├── PrioritasController.java
-│   ├── TambahTugasController.java
-│   ├── EditTugasController.java
-│   ├── FormKategoriController.java
-│   ├── EditKategoriController.java
-│   └── CustomDialogController.java
-│
-├── dao/                # Data Access Objects (database layer)
-│   ├── TaskDao.java            (interface)
-│   ├── TaskDAOManager.java     (implementation)
-│   ├── KategoriDao.java        (interface)
-│   └── KategoriDAOManager.java (implementation)
-│
-├── model/              # Domain models
-│   ├── Task.java
-│   └── Kategori.java
-│
-└── util/               # Utilities
-    ├── AiService.java      (Groq API integration)
-    ├── DatabaseUtil.java   (SQLite connection)
-    ├── DialogUtil.java     (custom dialog factory)
-    └── SessionHelper.java  (user session)
-```
-
----
-
-## 🛠️ Tech Stack
-
-| Layer | Technology |
+| Kriteria | Implementasi |
 |---|---|
-| Language | Java 17 |
-| UI Framework | JavaFX 17 + FXML |
-| Build Tool | Apache Maven |
-| Database | SQLite (via JDBC) |
-| AI Integration | Groq API |
-| IDE | IntelliJ IDEA + Scene Builder |
-| Security | BCrypt password hashing |
+| Lebih dari text generation | Agen mengubah data nyata (proyek, task, jadwal) dan membuat dokumen (penawaran HTML, draf email). |
+| Tool calling | 10 tool: `extract_brief`, `submit_plan`, `list_projects`, `list_tasks`, `check_capacity`, `create_project`, `create_task`, `reschedule_task`, `generate_quotation`, `draft_client_email`. |
+| Task decomposition & otonomi | Loop agen hingga 10 iterasi: rencana → baca kondisi → pecah pekerjaan → atasi bentrok kapasitas → ringkasan. |
+| Human-in-the-loop | 3 tingkat risiko: **READ** jalan otomatis, **WRITE** butuh persetujuan, **EXTERNAL** butuh persetujuan + PIN. Ada layar Tinjau Rencana, Log Aktivitas, dan Undo per aksi atau per run. |
 
----
+## Fitur
 
-## 🚀 Getting Started
+- **Agen AI**: jejak agen tampil live per langkah (rencana, tool call, aksi yang ditahan, ringkasan) beserta statistik run.
+- **Tinjau Rencana**: diff berwarna, centang setuju/tolak, form edit yang dibuat otomatis dari skema tool, validasi ulang setiap perubahan, dan PIN 6 digit (bcrypt) untuk aksi eksternal.
+- **Log Aktivitas**: riwayat per run dengan filter status, Undo per aksi atau per run, dan tombol buka file penawaran/email.
+- **Manajemen tugas**: dashboard dengan kalender deadline, daftar semua tugas, kategori/proyek, dan prioritas.
+- **Bantuan AI satu langkah**: saran cara mengerjakan tugas, deteksi prioritas, dan penulisan deskripsi kategori.
 
-### Prerequisites
-- Java 17+
-- Maven 3.8+
-- IntelliJ IDEA (recommended)
+## Coba sekarang
 
-### Setup
+### Untuk juri (tanpa install Java)
 
-```bash
-# 1. Clone the repository
-git clone https://github.com/YOUR_USERNAME/To-DoListFix.git
+1. Unduh `PinnacleGig-<versi>-windows-portable.zip` dari halaman [Releases](https://github.com/mosessatriyo23/ProjectRPLBO/releases), ekstrak, lalu jalankan `PinnacleGig.exe`.
+2. Masuk dengan akun demo **`demo` / `pinnacle123`**. Akun ini berisi proyek dan tugas fiktif yang tanggalnya mengikuti hari ini.
+3. Aktifkan AI dengan URL proxy dan kode akses dari catatan pengiriman lomba. Buat file `%USERPROFILE%\PinnacleGig\config.properties`:
+   ```properties
+   api.base_url=<URL proxy>
+   access_code=<kode akses>
+   ```
+4. Buka **Agen AI**, klik **Pakai contoh brief**, lalu **Jalankan agen**.
+
+### Untuk developer
+
+Butuh JDK 17+ dan Maven 3.8+.
+
+```powershell
 cd To-DoListFix
-
-# 2. Set your Anthropic API key (for AI features)
-# Windows
-set ANTHROPIC_API_KEY=your_api_key_here
-
-# macOS/Linux
-export ANTHROPIC_API_KEY=your_api_key_here
-
-# 3. Build and run
+$env:ANTHROPIC_API_KEY = "<key kamu>"   # atau pakai proxy: PINNACLE_API_BASE_URL + PINNACLE_ACCESS_CODE
 mvn clean javafx:run
 ```
 
-> **Note:** AI features require a valid Anthropic API key. Without it, the app runs normally but AI suggestions will be disabled.
+| Perintah | Fungsi |
+|---|---|
+| `mvn test` | Unit test agen dengan Claude tiruan (tanpa jaringan) |
+| `powershell -File packaging\build-windows.ps1` | Paket Windows portable (zip); tambah `-Installer` untuk `.exe` (butuh WiX 3) |
 
----
+Konfigurasi bisa lewat environment variable atau `~/PinnacleGig/config.properties`:
 
-## 🖼️ Screenshots
-
-> _Add screenshots of your app here_
-
-| Home Dashboard | Task Management | AI Assistant |
+| Env | Properti | Isi |
 |---|---|---|
-| `screenshot_home.png` | `screenshot_tasks.png` | `screenshot_ai.png` |
+| `ANTHROPIC_API_KEY` | – | Key Anthropic (mode langsung) |
+| `PINNACLE_API_BASE_URL` | `api.base_url` | URL proxy |
+| `PINNACLE_ACCESS_CODE` | `access_code` | Kode akses proxy |
+| `PINNACLE_MODEL` | `model` | Model Claude (default `claude-opus-5-5`) |
 
----
+Data disimpan di `~/PinnacleGig/`: database `pinnacle.sqlite` dan folder `output/` berisi penawaran dan draf email. Database baru otomatis diisi akun demo. Tidak ada data pengguna di repo ini.
 
-## 🎓 Course Context
+## Arsitektur
 
-This project was built for the **Object-Oriented Software Engineering (RPLBO)** course at **UKDW**, demonstrating:
+```
+To-DoListFix/src/main/java/com/rplbo/ukdw/todolistfix/
+├── agent/                  # Inti agentic AI
+│   ├── AgentOrchestrator   # loop Claude + tool calling, menahan aksi WRITE/EXTERNAL
+│   ├── PlanExecutor        # validasi, eksekusi transaksional, PIN, audit log, undo
+│   ├── ToolRegistry, SimpleTool, RiskLevel, PendingAction, ...
+│   ├── ClaudeClientFactory # kredensial dari env/config (tanpa key di kode), dukungan proxy
+│   └── tools/PinnacleTools # 10 tool domain freelancer
+├── controller/             # Layar JavaFX (Agen AI, Tinjau Rencana, Log Aktivitas, dashboard, ...)
+├── dao/, model/            # Akses data tugas & kategori
+└── util/                   # Database, data demo, PIN, AiService, dialog, sesi
+proxy/                      # Cloudflare Worker: proxy Claude untuk juri (key hanya di server)
+.github/workflows/          # Test + build paket Windows + GitHub Release saat tag v*
+```
 
-- **OOP Principles** — inheritance, encapsulation, and polymorphism across a structured class hierarchy
-- **Design Patterns** — DAO pattern for data access abstraction, MVC separation with JavaFX
-- **Software Engineering Practices** — multi-branch Git workflow, layered architecture, interface-based programming
+**Keamanan:**
+- Tidak ada API key di kode.
+- Mode juri memakai proxy dengan kode akses, pembatasan model, dan pembatasan `max_tokens`.
+- Teks brief diperlakukan sebagai data, bukan perintah, sebagai pertahanan terhadap prompt injection.
+- Agen tidak punya tool untuk menghapus data.
 
----
+## Asal proyek (deklarasi)
 
-## 👤 Developer
+Pinnacle Gig dikembangkan dari proyek mata kuliah **Rekayasa Perangkat Lunak Berorientasi Objek (RPLBO)** di Universitas Kristen Duta Wacana.
 
-**Moses Satriyo Gentur Pinandhito**
-Informatics — Universitas Kristen Duta Wacana
-NIM: 71231016
-Role: Software Engineer & UI Designer
+| Periode | Isi | Pengembang |
+|---|---|---|
+| Mei–Jun 2025 | Aplikasi to-do list RPLBO: login/registrasi, CRUD tugas & kategori, prioritas, dashboard dengan kalender | Tim RPLBO (4 orang, di bawah) |
+| Jun 2026 | Redesain beberapa layar dan fitur bantuan AI satu langkah | Moses |
+| Des 2026 (untuk lomba) | Semua komponen agentic: AgentOrchestrator, 10 tool, PlanExecutor (transaksi, PIN, audit, undo), layar Agen AI, Tinjau Rencana, Log Aktivitas, redesain UI menyeluruh, migrasi AI ke Claude, proxy juri, paket installer, data demo | Moses |
 
-**Mikhael Lev Hasiholan N**
-Informatics — Universitas Kristen Duta Wacana
-NIM: 71230991
+Riwayat lengkapnya bisa dilihat di git log repo ini.
 
-**Nicholas Ayodya D**
-Informatics — Universitas Kristen Duta Wacana
-NIM: 71231000
+## Tim
 
-**Arthur Benedict P**
-Informatics — Universitas Kristen Duta Wacana
-NIM: 71231029
+| Nama | NIM | Peran |
+|---|---|---|
+| Moses Satriyo Gentur Pinandhito | 71231016 | Software Engineer & UI Designer |
+| Mikhael Lev Hasiholan N | 71230991 | Developer (RPLBO) |
+| Nicholas Ayodya D | 71231000 | Developer (RPLBO) |
+| Arthur Benedict P | 71231029 | Developer (RPLBO) |
 
----
+Informatika, Universitas Kristen Duta Wacana.
 
-## 📄 License
+## Lisensi
 
-This project is developed for academic purposes as part of coursework at UKDW.
-
----
-
-<div align="center">
-  <sub>Built with ☕ Java, 🍍 Pinnacle spirit</sub>
-</div>
+Dikembangkan untuk keperluan akademik dan kompetisi.

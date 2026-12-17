@@ -1,67 +1,95 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
+<?import javafx.scene.shape.*?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="393.0" prefWidth="460.0" styleClass="root" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.rplbo.ukdw.todolistfix.controller.LoginController">
-    <children>
-        <ImageView fitHeight="453.0" fitWidth="750.0" layoutX="-169.0" pickOnBounds="true" preserveRatio="true">
-            <image>
-                <Image url="@../images/img1.jpg" />
-            </image>
-        </ImageView>
-        <!-- Right side with login form -->
-        <VBox alignment="CENTER" prefHeight="393.0" prefWidth="460.0" spacing="20.0">
-            <children>
-                <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="333.0" prefWidth="300.0" style="-fx-background-color: white; -fx-background-radius: 35; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 10, 0.5, 0, 0);">
-                    <children>
-                        <Label layoutX="110.0" layoutY="7.0" style="-fx-font-weight: bold;" text="Login">
-                            <font>
-                                <Font name="Arial Black" size="24.0" />
-                            </font>
-                        </Label>
-
-                        <Label layoutX="13.0" layoutY="81.0" style="-fx-font-weight: bold;" text="Username">
-                            <font>
-                                <Font name="Arial" size="14.0" />
-                            </font>
-                        </Label>
-                        <TextField fx:id="usernameField" layoutX="13.0" layoutY="100.0" prefHeight="35.0" prefWidth="274.0" style="-fx-background-radius: 5; -fx-border-radius: 5; -fx-border-color: #e0e0e0; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 0);" />
-
-                        <Label layoutX="13.0" layoutY="151.0" style="-fx-font-weight: bold;" text="Password">
-                            <font>
-                                <Font name="Arial" size="14.0" />
-                            </font>
-                        </Label>
-                        <PasswordField fx:id="passwordField" layoutX="13.0" layoutY="170.0" onAction="#handleLogin" prefHeight="35.0" prefWidth="274.0" style="-fx-background-radius: 5; -fx-border-radius: 5; -fx-border-color: #e0e0e0; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 0);" />
-                        <Button fx:id="loginButton" layoutX="13.0" layoutY="230.0" mnemonicParsing="false" onKeyPressed="#onKeyPressEvent" prefHeight="40.0" prefWidth="274.0" style="-fx-background-color: #F28B3D; -fx-text-fill: white; -fx-background-radius: 5; -fx-cursor: hand; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 0, 0);" text="Login">
-                            <font>
-                                <Font name="Arial Bold" size="14.0" />
-                            </font>
-                        </Button>
-                        <Label fx:id="registerLabel" layoutX="69.0" layoutY="289.0" style="-fx-text-fill: #F28B3D; -fx-cursor: hand;" text="Belum punya akun? Daftar">
-                            <font>
-                                <Font name="Arial" size="13.0" />
-                            </font>
-                        </Label>
-                  <Label fx:id="errorLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="16.0" layoutY="45.0" prefHeight="23.0" prefWidth="263.0" textAlignment="CENTER" textFill="#ff3c3c">
-                     <font>
-                        <Font name="Arial Bold" size="12.0" />
-                     </font></Label>
-                    </children>
-                    <padding>
-                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-                    </padding>
-                </Pane>
-            </children>
-        </VBox>
-      <ImageView fx:id="closeLogin" fitHeight="40.0" fitWidth="72.0" layoutX="400.0" layoutY="10.0" onMouseClicked="#onCloseLogin" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../images/close.png" />
-         </image>
-      </ImageView>
-    </children>
-</AnchorPane>
+<HBox prefHeight="520" prefWidth="860.0" styleClass="auth-root" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.rplbo.ukdw.todolistfix.controller.LoginController">
+   <children>
+      <StackPane>
+         <children>
+            <VBox styleClass="auth-brand">
+               <children>
+                  <HBox styleClass="brand" style="-fx-padding: 0;">
+                     <children>
+                        <StackPane styleClass="brand-logo"><children><SVGPath content="M2 20L9.5 6.5l4.5 7.5 2.8-3.8L22 20z" styleClass="brand-logo-shape"/></children></StackPane>
+                        <VBox spacing="1">
+                           <children>
+                              <Label text="Pinnacle" styleClass="brand-name"/>
+                              <Label text="Gig Workspace" styleClass="brand-tag" style="-fx-text-fill: #EDE9FE;"/>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <Region VBox.vgrow="ALWAYS"/>
+                  <Label text="Manajer proyek AI untuk freelancer Indonesia." wrapText="true" styleClass="auth-brand-title"/>
+                  <Label text="Ubah brief klien menjadi rencana kerja, atur deadline, dan jaga semua proyek tetap on-track." wrapText="true" styleClass="auth-brand-text"/>
+                  <HBox styleClass="auth-feature">
+                     <children>
+                        <StackPane styleClass="auth-feature-dot"><children><SVGPath content="M5 12.5l4.5 4.5L19 7.5" styleClass="btn-glyph" scaleX="0.62" scaleY="0.62"/></children></StackPane>
+                        <Label text="Tugas, kategori &amp; prioritas di satu dasbor" wrapText="true"/>
+                     </children>
+                  </HBox>
+                  <HBox styleClass="auth-feature">
+                     <children>
+                        <StackPane styleClass="auth-feature-dot"><children><SVGPath content="M5 12.5l4.5 4.5L19 7.5" styleClass="btn-glyph" scaleX="0.62" scaleY="0.62"/></children></StackPane>
+                        <Label text="Saran AI untuk menyusun rencana kerja" wrapText="true"/>
+                     </children>
+                  </HBox>
+                  <HBox styleClass="auth-feature">
+                     <children>
+                        <StackPane styleClass="auth-feature-dot"><children><SVGPath content="M5 12.5l4.5 4.5L19 7.5" styleClass="btn-glyph" scaleX="0.62" scaleY="0.62"/></children></StackPane>
+                        <Label text="Kalender deadline yang selalu terlihat" wrapText="true"/>
+                     </children>
+                  </HBox>
+                  <Region VBox.vgrow="ALWAYS"/>
+                  <Label text="© Pinnacle Gig" styleClass="auth-brand-text" style="-fx-font-size: 11px;"/>
+               </children>
+            </VBox>
+         </children>
+      </StackPane>
+      <VBox styleClass="auth-form" HBox.hgrow="ALWAYS">
+         <children>
+            <HBox alignment="TOP_RIGHT">
+               <children>
+                  <StackPane fx:id="closeLogin" styleClass="close-btn" onMouseClicked="#onCloseLogin">
+                     <children><SVGPath content="M6 6l12 12M18 6L6 18" styleClass="close-glyph" scaleX="0.75" scaleY="0.75"/></children>
+                  </StackPane>
+               </children>
+            </HBox>
+            <Region VBox.vgrow="ALWAYS"/>
+            <VBox spacing="4">
+               <children>
+                  <Label text="Selamat datang kembali" styleClass="auth-title"/>
+                  <Label text="Masuk untuk melanjutkan pekerjaanmu." styleClass="auth-subtitle"/>
+               </children>
+            </VBox>
+            <Label fx:id="errorLabel" text="" wrapText="true" styleClass="auth-error"/>
+                  <VBox styleClass="form-group">
+                     <children>
+                        <Label text="Username" styleClass="field-label"/>
+                        <TextField fx:id="usernameField" promptText="Masukkan username"/>
+                     </children>
+                  </VBox>
+                  <VBox styleClass="form-group">
+                     <children>
+                        <Label text="Password" styleClass="field-label"/>
+                        <PasswordField fx:id="passwordField" promptText="Masukkan password" onAction="#handleLogin"/>
+                     </children>
+                  </VBox>
+            <Button fx:id="loginButton" text="Masuk" styleClass="btn-primary, btn-block" maxWidth="Infinity" onAction="#handleLogin" onKeyPressed="#onKeyPressEvent" mnemonicParsing="false">
+               <VBox.margin><Insets top="6.0"/></VBox.margin>
+            </Button>
+            <HBox spacing="5" alignment="CENTER">
+               <children>
+                  <Label text="Belum punya akun?" styleClass="auth-switch"/>
+                  <Label fx:id="registerLabel" text="Daftar sekarang" styleClass="link"/>
+               </children>
+            </HBox>
+            <Label text="Coba dulu dengan akun demo:  demo  /  pinnacle123" styleClass="demo-hint" maxWidth="Infinity" alignment="CENTER"/>
+            <Region VBox.vgrow="ALWAYS"/>
+         </children>
+      </VBox>
+   </children>
+</HBox>
