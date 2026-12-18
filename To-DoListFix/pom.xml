@@ -47,12 +47,6 @@
       <artifactId>sqlite-jdbc</artifactId>
       <version>3.42.0.0</version> <!-- or latest version -->
     </dependency>
-    <!-- Anthropic Java SDK: dipakai oleh AgentOrchestrator (loop tool_use) -->
-    <dependency>
-      <groupId>com.anthropic</groupId>
-      <artifactId>anthropic-java</artifactId>
-      <version>3.19.0</version>
-    </dependency>
   </dependencies>
 
   <build>

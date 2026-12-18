@@ -1,24 +1,17 @@
 package com.rplbo.ukdw.todolistfix.util;
 
-import com.anthropic.client.AnthropicClient;
-import com.anthropic.errors.AnthropicServiceException;
-import com.anthropic.models.beta.AnthropicBeta;
-import com.anthropic.models.beta.messages.BetaMessage;
-import com.anthropic.models.beta.messages.BetaOutputConfig;
-import com.anthropic.models.beta.messages.BetaStopReason;
-import com.anthropic.models.beta.messages.MessageCreateParams;
-import com.rplbo.ukdw.todolistfix.agent.ClaudeClientFactory;
+import java.io.*;
+import java.net.*;
+import java.nio.charset.StandardCharsets;
 
-import java.util.Optional;
-
-/**
- * Bantuan AI satu-langkah (saran tugas, prioritas, deskripsi kategori) memakai Claude.
- * Kredensial dan proxy diatur oleh {@link ClaudeClientFactory}; tidak ada key di kode.
- */
 public class AiService {
 
-    private static final long MAX_TOKENS = 2048;
-    private static AnthropicClient client;
+    private static final String API_KEY = System.getenv("ANTHROPIC_API_KEY") != null
+            ? System.getenv("ANTHROPIC_API_KEY")
+            : "ISI_API_KEY_KAMU_DI_SINI";
+
+    private static final String API_URL = "https://api.anthropic.com/v1/messages";
+    private static final String MODEL = "claude-haiku-4-5-20251001";
 
     public static String suggestTask(String judul, String deskripsi) {
         String prompt = "Kamu adalah asisten produktivitas cerdas. " +
@@ -29,7 +22,7 @@ public class AiService {
                 "Tugas: \"" + judul + "\". " +
                 (deskripsi != null && !deskripsi.isEmpty() ? "Deskripsi: \"" + deskripsi + "\"." : "") +
                 " Jawab dalam Bahasa Indonesia, singkat dan actionable.";
-        return ask(prompt);
+        return callClaude(prompt);
     }
 
     public static String suggestPriority(String judul, String deskripsi, String deadline) {
@@ -40,7 +33,7 @@ public class AiService {
                 (deskripsi != null && !deskripsi.isEmpty() ? "Deskripsi: \"" + deskripsi + "\". " : "") +
                 (deadline != null && !deadline.isEmpty() ? "Deadline: " + deadline + "." : "") +
                 " Jawab dalam Bahasa Indonesia.";
-        return ask(prompt);
+        return callClaude(prompt);
     }
 
     public static String suggestKategoriDescription(String namaKategori) {
@@ -48,7 +41,7 @@ public class AiService {
                 "Buatkan deskripsi singkat (1-2 kalimat) yang menarik dan informatif untuk kategori tugas bernama: " +
                 "\"" + namaKategori + "\". " +
                 "Jawab dalam Bahasa Indonesia, langsung ke deskripsinya saja tanpa awalan.";
-        return ask(prompt);
+        return callClaude(prompt);
     }
 
     public static String improveKategoriDescription(String namaKategori, String deskripsiSaatIni) {
@@ -58,7 +51,7 @@ public class AiService {
                 "Deskripsi saat ini: \"" + (deskripsiSaatIni != null ? deskripsiSaatIni : "") + "\". " +
                 "Berikan deskripsi yang lebih baik (1-2 kalimat). " +
                 "Jawab dalam Bahasa Indonesia, langsung ke deskripsinya saja.";
-        return ask(prompt);
+        return callClaude(prompt);
     }
 
     public static String analyzePriorityTasks(String tasksSummary) {
@@ -69,40 +62,88 @@ public class AiService {
                 "3) Satu tips produktivitas yang relevan. " +
                 "Daftar tugas prioritas: " + tasksSummary + ". " +
                 "Jawab dalam Bahasa Indonesia, maksimal 4 kalimat total.";
-        return ask(prompt);
+        return callClaude(prompt);
     }
 
-    private static synchronized AnthropicClient client() {
-        if (client == null) client = ClaudeClientFactory.create();
-        return client;
-    }
-
-    private static String ask(String prompt) {
+    private static String callClaude(String userMessage) {
         try {
-            MessageCreateParams params = MessageCreateParams.builder()
-                    .model(ClaudeClientFactory.model())
-                    .maxTokens(MAX_TOKENS)
-                    // Tugas ringan: effort rendah supaya cepat dan hemat.
-                    .outputConfig(BetaOutputConfig.builder().effort(BetaOutputConfig.Effort.LOW).build())
-                    .fallbacksDefault()
-                    .addBeta(AnthropicBeta.SERVER_SIDE_FALLBACK_2026_07_01)
-                    .addUserMessage(prompt)
-                    .build();
-            BetaMessage response = client().beta().messages().create(params);
-            Optional<BetaStopReason> stop = response.stopReason();
-            if (stop.isPresent() && stop.get().equals(BetaStopReason.REFUSAL)) {
-                return "AI tidak bisa menjawab permintaan ini.";
+            URL url = new URL(API_URL);
+            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+            conn.setRequestMethod("POST");
+            conn.setRequestProperty("Content-Type", "application/json");
+            conn.setRequestProperty("x-api-key", API_KEY);
+            conn.setRequestProperty("anthropic-version", "2023-06-01");
+            conn.setDoOutput(true);
+            conn.setConnectTimeout(15000);
+            conn.setReadTimeout(30000);
+
+            String escapedMessage = userMessage
+                    .replace("\\", "\\\\")
+                    .replace("\"", "\\\"")
+                    .replace("\n", "\\n")
+                    .replace("\r", "\\r");
+
+            String jsonBody = "{"
+                    + "\"model\":\"" + MODEL + "\","
+                    + "\"max_tokens\":512,"
+                    + "\"messages\":[{\"role\":\"user\",\"content\":\"" + escapedMessage + "\"}]"
+                    + "}";
+
+            try (OutputStream os = conn.getOutputStream()) {
+                os.write(jsonBody.getBytes(StandardCharsets.UTF_8));
             }
-            StringBuilder text = new StringBuilder();
-            response.content().forEach(block -> block.text().ifPresent(t -> text.append(t.text())));
-            String result = text.toString().trim();
+
+            int responseCode = conn.getResponseCode();
+            InputStream is = responseCode == 200 ? conn.getInputStream() : conn.getErrorStream();
+
+            StringBuilder response = new StringBuilder();
+            try (BufferedReader br = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8))) {
+                String line;
+                while ((line = br.readLine()) != null) response.append(line);
+            }
+
+            if (responseCode != 200) {
+                return "⚠️ Error API (" + responseCode + ")";
+            }
+
+            return extractTextFromResponse(response.toString());
+
+        } catch (java.net.SocketTimeoutException e) {
+            return "⚠️ Koneksi timeout. Periksa internet dan coba lagi.";
+        } catch (IOException e) {
+            return "⚠️ Gagal terhubung ke AI: " + e.getMessage();
+        }
+    }
+
+    private static String extractTextFromResponse(String json) {
+        try {
+            int contentIdx = json.indexOf("\"content\"");
+            if (contentIdx == -1) return "Tidak ada respons dari AI.";
+            int textIdx = json.indexOf("\"text\"", contentIdx);
+            if (textIdx == -1) return "Format respons tidak dikenali.";
+            int startQuote = json.indexOf("\"", textIdx + 7);
+            if (startQuote == -1) return "Format respons tidak dikenali.";
+
+            StringBuilder sb = new StringBuilder();
+            int i = startQuote + 1;
+            while (i < json.length()) {
+                char c = json.charAt(i);
+                if (c == '\\' && i + 1 < json.length()) {
+                    char next = json.charAt(i + 1);
+                    if (next == '"') { sb.append('"'); i += 2; continue; }
+                    if (next == 'n') { sb.append('\n'); i += 2; continue; }
+                    if (next == 't') { sb.append('\t'); i += 2; continue; }
+                    if (next == '\\') { sb.append('\\'); i += 2; continue; }
+                    sb.append(next); i += 2; continue;
+                }
+                if (c == '"') break;
+                sb.append(c);
+                i++;
+            }
+            String result = sb.toString().trim();
             return result.isEmpty() ? "AI tidak memberikan respons." : result;
-        } catch (IllegalStateException e) {
-            return "AI belum aktif: " + e.getMessage();
-        } catch (AnthropicServiceException e) {
-            return "Error API Claude (" + e.statusCode() + "). Coba lagi sebentar lagi.";
         } catch (Exception e) {
-            return "Gagal terhubung ke AI: " + e.getMessage();
+            return "⚠️ Gagal memproses respons AI.";
         }
     }
 }

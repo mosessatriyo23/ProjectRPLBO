@@ -138,7 +138,7 @@ public class PrioritasController implements Initializable {
     }
 
     @FXML private void handleLogoutClick(MouseEvent event) {
-        SessionHelper.clearUserId(); AgentSession.clear();
+        SessionHelper.clearUserId();
         try {
             ToDoListApplication.setRoot("login", "Login", false);
         } catch (IOException e) {
@@ -282,8 +282,4 @@ public class PrioritasController implements Initializable {
             Platform.runLater(() -> new Alert(type, msg) {{ setTitle(title); setHeaderText(null); }}.showAndWait());
         }
     }
-
-    @FXML private void handleAgentClick(javafx.scene.input.MouseEvent event) { ShellSupport.agent(); }
-
-    @FXML private void handleLogClick(javafx.scene.input.MouseEvent event) { ShellSupport.activity(); }
 }

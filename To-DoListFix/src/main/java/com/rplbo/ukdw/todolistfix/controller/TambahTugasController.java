@@ -397,11 +397,7 @@ public class TambahTugasController {
     @FXML private void handleKategoriClick(MouseEvent event) throws IOException { loadSceneFromEvent("/com/rplbo/ukdw/todolistfix/kategori.fxml", event); }
     @FXML private void handlePrioritasClick(MouseEvent event) throws IOException { loadSceneFromEvent("/com/rplbo/ukdw/todolistfix/prioritas.fxml", event); }
     @FXML private void handleLogoutClick(MouseEvent event) throws IOException {
-        SessionHelper.clearUserId(); AgentSession.clear();
+        SessionHelper.clearUserId();
         loadSceneFromEvent("/com/rplbo/ukdw/todolistfix/login.fxml", event);
     }
-
-    @FXML private void handleAgentClick(javafx.scene.input.MouseEvent event) { ShellSupport.agent(); }
-
-    @FXML private void handleLogClick(javafx.scene.input.MouseEvent event) { ShellSupport.activity(); }
 }

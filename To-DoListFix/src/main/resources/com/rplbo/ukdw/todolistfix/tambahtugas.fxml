@@ -1,223 +1,219 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.shape.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="700.0" prefWidth="1180.0" styleClass="app-shell" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.rplbo.ukdw.todolistfix.controller.TambahTugasController">
-   <left>
-      <VBox styleClass="sidebar">
-         <children>
-            <HBox styleClass="brand">
-               <children>
-                  <StackPane styleClass="brand-logo">
-                     <children>
-                        <SVGPath content="M2 20L9.5 6.5l4.5 7.5 2.8-3.8L22 20z" styleClass="brand-logo-shape"/>
-                     </children>
-                  </StackPane>
-                  <VBox spacing="1">
-                     <children>
-                        <Label text="Pinnacle" styleClass="brand-name"/>
-                        <Label text="Gig Workspace" styleClass="brand-tag"/>
-                     </children>
-                  </VBox>
-               </children>
-            </HBox>
-            <Label text="MENU UTAMA" styleClass="nav-section"/>
-            <HBox fx:id="btnHome" styleClass="nav-item" onMouseClicked="#handleHomeClick">
-               <children>
-                  <SVGPath fx:id="lgHome" content="M3 10.5 12 3l9 7.5M5 9v11h5v-6h4v6h5V9" styleClass="nav-icon"/>
-                  <Label fx:id="lblHome" text="Dashboard" styleClass="nav-label"/>
-               </children>
-            </HBox>
-            <HBox fx:id="btnAgent" styleClass="nav-item" onMouseClicked="#handleAgentClick">
-               <children>
-                  <SVGPath fx:id="lgAgent" content="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9zM18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" styleClass="nav-icon"/>
-                  <Label fx:id="lblAgent" text="Agen AI" styleClass="nav-label"/>
-               </children>
-            </HBox>
-            <HBox fx:id="btnLog" styleClass="nav-item" onMouseClicked="#handleLogClick">
-               <children>
-                  <SVGPath fx:id="lgLog" content="M3 12a9 9 0 1 0 3-6.7M3 4v4h4M12 7v5l3 2" styleClass="nav-icon"/>
-                  <Label fx:id="lblLog" text="Log Aktivitas" styleClass="nav-label"/>
-               </children>
-            </HBox>
-            <HBox fx:id="btnSemuaTugas" styleClass="nav-item, active" onMouseClicked="#handleSemuaTugasClick">
-               <children>
-                  <SVGPath fx:id="lgSemuaTugas" content="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" styleClass="nav-icon"/>
-                  <Label fx:id="lblSemuaTugas1" text="Semua Tugas" styleClass="nav-label"/>
-               </children>
-            </HBox>
-            <HBox fx:id="btnKategori" styleClass="nav-item" onMouseClicked="#handleKategoriClick">
-               <children>
-                  <SVGPath fx:id="lgKategori" content="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" styleClass="nav-icon"/>
-                  <Label fx:id="lblKategori1" text="Kategori" styleClass="nav-label"/>
-               </children>
-            </HBox>
-            <HBox fx:id="btnPrioritas" styleClass="nav-item" onMouseClicked="#handlePrioritasClick">
-               <children>
-                  <SVGPath fx:id="lgPrioritas" content="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" styleClass="nav-icon"/>
-                  <Label fx:id="lblPrioritas1" text="Prioritas" styleClass="nav-label"/>
-               </children>
-            </HBox>
-            <Region VBox.vgrow="ALWAYS"/>
-            <HBox styleClass="user-card">
-               <children>
-                  <StackPane styleClass="avatar">
-                     <children>
-                        <SVGPath content="M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM4.5 20.5a7.5 7.5 0 0 1 15 0" styleClass="avatar-icon" scaleX="0.75" scaleY="0.75"/>
-                     </children>
-                  </StackPane>
-                  <VBox spacing="1">
-                     <children>
-                        <Label fx:id="lblname" text="User" styleClass="user-name"/>
-                        <Label text="Freelancer" styleClass="user-role"/>
-                     </children>
-                  </VBox>
-               </children>
-               <VBox.margin>
-                  <Insets bottom="6.0" top="6.0"/>
-               </VBox.margin>
-            </HBox>
-            <HBox fx:id="btnLogOut" styleClass="nav-item" onMouseClicked="#handleLogoutClick">
-               <children>
-                  <SVGPath fx:id="lgLogOut" content="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l4-4-4-4M14 12H4" styleClass="nav-icon"/>
-                  <Label fx:id="lblLogOut" text="Keluar akun" styleClass="nav-label"/>
-               </children>
-            </HBox>
-         </children>
-      </VBox>
-   </left>
-   <center>
-      <VBox>
-         <children>
-         <HBox styleClass="topbar">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.rplbo.ukdw.todolistfix.controller.TambahTugasController">
+
+    <!-- TOP NAVBAR -->
+    <top>
+        <HBox alignment="CENTER_LEFT" prefHeight="50.0" prefWidth="400.0" spacing="20.0" styleClass="white-backgorund" stylesheets="@../css/styles.css" BorderPane.alignment="CENTER">
             <children>
-               <VBox spacing="2">
-                  <children>
-                     <Label text="Tambah Tugas" styleClass="page-title"/>
-                     <Label text="Buat tugas baru — AI siap membantu" styleClass="page-subtitle"/>
-                  </children>
-               </VBox>
-               <Region HBox.hgrow="ALWAYS"/>
-               <HBox styleClass="clock-pill">
-                  <children>
-                     <SVGPath content="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7.5V12l3 2" styleClass="clock-icon"/>
-                     <VBox>
-                        <children>
-                           <Label fx:id="lblJmMntDtk" text="00:00:00" styleClass="clock-time"/>
-                           <Label fx:id="lblTglBlnThn" text="-" styleClass="clock-date"/>
-                        </children>
-                     </VBox>
-                  </children>
-               </HBox>
+                <Pane prefHeight="50.0" prefWidth="113.0">
+                    <children>
+                        <ImageView fitHeight="31.0" fitWidth="110.0" layoutX="16.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true">
+                            <image><Image url="@../images/logoPinnacle(2).png" /></image>
+                        </ImageView>
+                    </children>
+                </Pane>
+                <Separator maxHeight="-Infinity" minHeight="-Infinity" minWidth="-Infinity" orientation="VERTICAL" prefHeight="50.0" prefWidth="4.0" />
+                <Pane prefHeight="50.0" prefWidth="118.0" HBox.hgrow="ALWAYS" />
+                <HBox alignment="CENTER" prefHeight="54.0" prefWidth="200.0">
+                    <children>
+                        <Label fx:id="lblname" alignment="CENTER" text="User" textAlignment="CENTER">
+                            <font><Font name="Berlin Sans FB" size="14.0" /></font>
+                            <HBox.margin><Insets right="20.0" /></HBox.margin>
+                        </Label>
+                        <ImageView fx:id="imguser" fitHeight="37.0" fitWidth="33.0" pickOnBounds="true" preserveRatio="true">
+                            <image><Image url="@../images/user.png" /></image>
+                        </ImageView>
+                    </children>
+                </HBox>
             </children>
-         </HBox>
-         <VBox styleClass="page-content" VBox.vgrow="ALWAYS">
+        </HBox>
+    </top>
+
+    <!-- SIDEBAR -->
+    <left>
+        <VBox prefHeight="450.0" prefWidth="133.0" styleClass="white-backgorund" stylesheets="@../css/styles.css" BorderPane.alignment="CENTER">
             <children>
-            <HBox spacing="18" VBox.vgrow="ALWAYS">
-               <children>
-                  <VBox styleClass="card, tone-indigo" HBox.hgrow="ALWAYS" spacing="14">
-                     <children>
-                  <HBox styleClass="card-header">
-                     <children>
-                        <StackPane styleClass="chip-icon">
-                           <children>
-                              <SVGPath content="M12 5v14M5 12h14" styleClass="chip-glyph"/>
-                           </children>
-                        </StackPane>
-                        <VBox spacing="1">
-                           <children>
-                              <Label text="Detail tugas" styleClass="card-title"/>
-                              <Label text="Lengkapi informasi berikut" styleClass="card-caption"/>
-                           </children>
-                        </VBox>
-                        <Region HBox.hgrow="ALWAYS"/>
-                     </children>
-                  </HBox>
-                  <VBox styleClass="form-group">
-                     <children>
-                        <Label text="Judul tugas" styleClass="field-label"/>
-                        <TextField fx:id="txtJudulTugas" promptText="mis. Desain logo untuk Kopi Senja"/>
-                     </children>
-                  </VBox>
-                  <VBox styleClass="form-group" VBox.vgrow="ALWAYS">
-                     <children>
-                        <Label text="Deskripsi" styleClass="field-label"/>
-                        <TextArea fx:id="txtDeskripsiTugas" promptText="Ruang lingkup, catatan klien, revisi…" wrapText="true" prefRowCount="4" VBox.vgrow="ALWAYS"/>
-                     </children>
-                  </VBox>
-                  <HBox spacing="14">
-                     <children>
-                        <VBox styleClass="form-group" HBox.hgrow="ALWAYS">
-                           <children>
-                              <Label text="Deadline" styleClass="field-label"/>
-                              <DatePicker fx:id="pickDL" promptText="Pilih tanggal" maxWidth="Infinity"/>
-                           </children>
-                        </VBox>
-                        <VBox styleClass="form-group" HBox.hgrow="ALWAYS">
-                           <children>
-                              <Label text="Kategori" styleClass="field-label"/>
-                              <ComboBox fx:id="kategoriComboBox" promptText="Pilih kategori" maxWidth="Infinity"/>
-                           </children>
-                        </VBox>
-                     </children>
-                  </HBox>
-                  <HBox styleClass="priority-toggle">
-                     <children>
-                        <CheckBox fx:id="chkPrioritas" text="Tandai sebagai prioritas" mnemonicParsing="false"/>
-                        <Label text="Muncul di halaman Prioritas &amp; ringkasan dashboard" styleClass="field-hint"/>
-                     </children>
-                  </HBox>
-                  <HBox spacing="10" alignment="CENTER_RIGHT">
-                     <children>
-                        <Button fx:id="btnKmb1" text="Kembali" styleClass="btn-ghost" onAction="#handleKembali" mnemonicParsing="false"/>
-                        <Button fx:id="btnSmp1" text="Simpan tugas" styleClass="btn-primary" onAction="#handleSimpan" defaultButton="true" mnemonicParsing="false">
-                           <graphic><SVGPath content="M5 12.5l4.5 4.5L19 7.5" styleClass="btn-glyph" scaleX="0.8" scaleY="0.8"/></graphic>
-                        </Button>
-                     </children>
-                  </HBox>
-                     </children>
-                  </VBox>
-                  <VBox styleClass="ai-panel" minWidth="310.0" maxWidth="310.0">
-                     <children>
-                        <HBox styleClass="card-header, tone-violet">
-                           <children>
-                              <StackPane styleClass="chip-icon" style="-fx-background-color: white;">
-                                 <children><SVGPath content="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9zM18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" styleClass="chip-glyph"/></children>
-                              </StackPane>
-                              <Label text="Asisten AI" styleClass="ai-title"/>
-                              <Region HBox.hgrow="ALWAYS"/>
-                              <Label text="BETA" styleClass="ai-badge"/>
-                           </children>
-                        </HBox>
-                        <Label text="Isi judul (dan deskripsi), lalu AI akan menyarankan langkah kerja serta apakah tugas ini perlu diprioritaskan." wrapText="true" styleClass="field-hint"/>
-                        <Button fx:id="btnAiSuggest" text="Analisis &amp; beri saran" styleClass="btn-ai" maxWidth="Infinity" onAction="#handleAiSuggest" mnemonicParsing="false">
-                           <graphic><SVGPath content="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9zM18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" styleClass="btn-glyph" scaleX="0.8" scaleY="0.8"/></graphic>
-                        </Button>
-                        <VBox fx:id="aiResultBox" spacing="8" VBox.vgrow="ALWAYS">
-                           <children>
-                              <Label text="SARAN" styleClass="field-label"/>
-                              <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="ai-result-scroll" VBox.vgrow="ALWAYS">
-                                 <content>
-                                    <Label fx:id="lblAiResult" text="Klik tombol 'Analisis &amp; beri saran' untuk mendapatkan rekomendasi AI." wrapText="true" styleClass="ai-result" maxWidth="Infinity"/>
-                                 </content>
-                              </ScrollPane>
-                              <Label text="SARAN PRIORITAS" styleClass="field-label"/>
-                              <Label fx:id="lblAiPriority" text="AI akan menyarankan apakah tugas ini perlu ditandai prioritas." wrapText="true" styleClass="ai-result" maxWidth="Infinity"/>
-                              <Button text="Terapkan saran prioritas" styleClass="btn-soft-amber, btn-sm" maxWidth="Infinity" onAction="#handleAiApplyPriority" mnemonicParsing="false">
-                                 <graphic><SVGPath content="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" styleClass="btn-glyph" scaleX="0.7" scaleY="0.7"/></graphic>
-                              </Button>
-                           </children>
-                        </VBox>
-                     </children>
-                  </VBox>
-               </children>
-            </HBox>
+                <Pane prefHeight="117.0" prefWidth="134.0" />
+                <HBox fx:id="btnHome" alignment="CENTER" onMouseClicked="#handleHomeClick" prefHeight="35.0" prefWidth="150.0" styleClass="sidebar-item" stylesheets="@../css/styles.css">
+                    <children>
+                        <ImageView fx:id="lgHome" fitHeight="20.0" fitWidth="15.0" pickOnBounds="true" preserveRatio="true">
+                            <image><Image url="@../images/home.png" /></image>
+                        </ImageView>
+                        <Label fx:id="lblHome" prefHeight="35.0" prefWidth="75.0" styleClass="sidebar-label" text="Home">
+                            <HBox.margin><Insets left="5.0" /></HBox.margin>
+                            <font><Font name="Arial" size="12.0" /></font>
+                        </Label>
+                    </children>
+                </HBox>
+                <HBox fx:id="btnSemuaTugas" alignment="CENTER" onMouseClicked="#handleSemuaTugasClick" prefHeight="35.0" prefWidth="150.0" styleClass="selected" stylesheets="@../css/styles.css">
+                    <children>
+                        <ImageView fx:id="lgSemuaTugas" fitHeight="15.0" fitWidth="15.0" pickOnBounds="true" preserveRatio="true">
+                            <image><Image url="@../images/to-do-list.png" /></image>
+                        </ImageView>
+                        <Label fx:id="lblSemuaTugas1" prefHeight="35.0" prefWidth="75.0" styleClass="sidebar-label" text="Semua Tugas">
+                            <HBox.margin><Insets left="5.0" /></HBox.margin>
+                            <font><Font name="Arial" size="12.0" /></font>
+                        </Label>
+                    </children>
+                </HBox>
+                <HBox fx:id="btnKategori" alignment="CENTER" onMouseClicked="#handleKategoriClick" prefHeight="35.0" prefWidth="150.0" styleClass="sidebar-item" stylesheets="@../css/styles.css">
+                    <children>
+                        <ImageView fx:id="lgKategori" fitHeight="15.0" fitWidth="15.0" pickOnBounds="true" preserveRatio="true">
+                            <image><Image url="@../images/application.png" /></image>
+                        </ImageView>
+                        <Label fx:id="lblKategori1" prefHeight="35.0" prefWidth="75.0" styleClass="sidebar-label" text="Kategori">
+                            <HBox.margin><Insets left="5.0" /></HBox.margin>
+                        </Label>
+                    </children>
+                </HBox>
+                <HBox fx:id="btnPrioritas" alignment="CENTER" onMouseClicked="#handlePrioritasClick" prefHeight="35.0" prefWidth="150.0" styleClass="sidebar-item" stylesheets="@../css/styles.css">
+                    <children>
+                        <ImageView fx:id="lgPrioritas" fitHeight="35.0" fitWidth="15.0" pickOnBounds="true" preserveRatio="true">
+                            <image><Image url="@../images/star.png" /></image>
+                        </ImageView>
+                        <Label fx:id="lblPrioritas1" prefHeight="35.0" prefWidth="75.0" styleClass="sidebar-label" text="Prioritas">
+                            <HBox.margin><Insets left="5.0" /></HBox.margin>
+                        </Label>
+                    </children>
+                </HBox>
+                <Pane prefHeight="135.0" prefWidth="135.0" />
             </children>
-         </VBox>
-         </children>
-      </VBox>
-   </center>
+        </VBox>
+    </left>
+
+    <!-- CENTER: TWO-COLUMN LAYOUT -->
+    <center>
+        <HBox prefHeight="450.0" prefWidth="667.0" spacing="0" styleClass="form-page-bg" stylesheets="@../css/styles.css">
+            
+            <!-- LEFT FORM COLUMN -->
+            <VBox prefHeight="450.0" prefWidth="390.0" spacing="0" styleClass="form-card" stylesheets="@../css/styles.css">
+                <padding><Insets bottom="24.0" left="28.0" right="28.0" top="24.0" /></padding>
+
+                <!-- Header -->
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <children>
+                        <VBox spacing="2">
+                            <children>
+                                <Label styleClass="form-title" stylesheets="@../css/styles.css" text="Tambah Tugas" />
+                                <Label styleClass="page-subtitle" stylesheets="@../css/styles.css" text="Isi detail tugas baru kamu di bawah ini" />
+                            </children>
+                        </VBox>
+                    </children>
+                    <VBox.margin><Insets bottom="16.0" /></VBox.margin>
+                </HBox>
+
+                <!-- Judul -->
+                <VBox spacing="5">
+                    <children>
+                        <Label styleClass="form-label" stylesheets="@../css/styles.css" text="Judul Tugas" />
+                        <TextField fx:id="txtJudulTugas" prefHeight="36.0" prefWidth="334.0" promptText="Masukkan judul tugas..." styleClass="form-input" stylesheets="@../css/styles.css" />
+                    </children>
+                    <VBox.margin><Insets bottom="12.0" /></VBox.margin>
+                </VBox>
+
+                <!-- Deskripsi -->
+                <VBox spacing="5">
+                    <children>
+                        <Label styleClass="form-label" stylesheets="@../css/styles.css" text="Deskripsi" />
+                        <TextArea fx:id="txtDeskripsiTugas" prefHeight="80.0" prefWidth="334.0" promptText="Deskripsi singkat tugas..." styleClass="form-textarea" stylesheets="@../css/styles.css" wrapText="true" />
+                    </children>
+                    <VBox.margin><Insets bottom="12.0" /></VBox.margin>
+                </VBox>
+
+                <!-- Deadline & Kategori row -->
+                <HBox spacing="16">
+                    <children>
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label styleClass="form-label" stylesheets="@../css/styles.css" text="Deadline" />
+                                <DatePicker fx:id="pickDL" prefWidth="155.0" styleClass="form-datepicker" stylesheets="@../css/styles.css" />
+                            </children>
+                        </VBox>
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label styleClass="form-label" stylesheets="@../css/styles.css" text="Kategori" />
+                                <ComboBox fx:id="kategoriComboBox" prefWidth="155.0" styleClass="form-combobox" stylesheets="@../css/styles.css" />
+                            </children>
+                        </VBox>
+                    </children>
+                    <VBox.margin><Insets bottom="14.0" /></VBox.margin>
+                </HBox>
+
+                <!-- Prioritas checkbox -->
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <children>
+                        <CheckBox fx:id="chkPrioritas" styleClass="form-checkbox" stylesheets="@../css/styles.css" text="Tandai sebagai Prioritas" />
+                    </children>
+                    <VBox.margin><Insets bottom="18.0" /></VBox.margin>
+                </HBox>
+
+                <!-- Action Buttons -->
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <children>
+                        <Button fx:id="btnSmp1" onAction="#handleSimpan" prefHeight="36.0" prefWidth="150.0" styleClass="btn-primary" stylesheets="@../css/styles.css" text="💾  Simpan">
+                            <font><Font name="Arial Bold" size="2.0" /></font>
+                        </Button>
+                        <Button fx:id="btnKmb1" graphicTextGap="2.0" minHeight="40.0" minWidth="115.0" onAction="#handleKembali" prefHeight="36.0" prefWidth="0.0" styleClass="btn-secondary" stylesheets="@../css/styles.css" text="← Kembali" textAlignment="CENTER">
+                     <font>
+                        <Font name="Arial" size="96.0" />
+                     </font></Button>
+                    </children>
+                </HBox>
+
+            </VBox>
+
+            <!-- RIGHT AI COLUMN -->
+            <VBox prefHeight="450.0" prefWidth="277.0" spacing="14" style="-fx-background-color: #F2F1FF; -fx-background-radius: 0 0 0 0;">
+                <padding><Insets bottom="24.0" left="20.0" right="20.0" top="24.0" /></padding>
+
+                <!-- AI Header -->
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <children>
+                        <Label style="-fx-font-size: 18; -fx-text-fill: #6C63FF;" text="✦" />
+                        <VBox spacing="2">
+                            <children>
+                                <Label style="-fx-font-size: 14; -fx-font-family: 'Arial Bold'; -fx-text-fill: #3D35CC;" text="AI Assistant" />
+                                <Label style="-fx-font-size: 11; -fx-text-fill: #8B85CC;" text="Saran cerdas untuk tugasmu" />
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+
+                <!-- Divider -->
+                <Separator style="-fx-background-color: #C4B5FD;" />
+
+                <!-- AI Suggest Button -->
+                <Button fx:id="btnAiSuggest" onAction="#handleAiSuggest" prefHeight="36.0" prefWidth="237.0" styleClass="btn-ai" stylesheets="@../css/styles.css" text="✦  Analisis &amp; Beri Saran">
+                    <font><Font name="Arial Bold" size="12.0" /></font>
+                </Button>
+
+                <!-- AI Result Box -->
+                <VBox fx:id="aiResultBox" prefWidth="237.0" spacing="8" styleClass="ai-box" stylesheets="@../css/styles.css" VBox.vgrow="ALWAYS">
+                    <children>
+                        <Label styleClass="ai-box-title" stylesheets="@../css/styles.css" text="✦ Saran AI" />
+                        <Label fx:id="lblAiResult" prefWidth="209.0" styleClass="ai-box-content" stylesheets="@../css/styles.css" text="Klik tombol 'Analisis &amp; Beri Saran' untuk mendapatkan rekomendasi AI berdasarkan judul dan deskripsi tugasmu." wrapText="true" />
+                    </children>
+                </VBox>
+
+            </VBox>
+        </HBox>
+    </center>
 </BorderPane>

@@ -54,7 +54,6 @@ public class KategoriController implements Initializable {
     @FXML private Label lblJmMntDtk;
     @FXML private Label lblTglBlnThn;
     @FXML private Label lblname;
-    @FXML private Label lblJumlahKategori;
 
     private int currentUserId;
 
@@ -70,10 +69,6 @@ public class KategoriController implements Initializable {
             return;
         }
         tabell.setItems(observableDaftarKategori);
-        if (lblJumlahKategori != null) {
-            lblJumlahKategori.textProperty().bind(javafx.beans.binding.Bindings.size(observableDaftarKategori)
-                    .asString("Kategori (%d)"));
-        }
 
         this.currentUserId = SessionHelper.getUserId();
 
@@ -154,7 +149,7 @@ public class KategoriController implements Initializable {
     }
 
     @FXML private void handleLogoutClick(MouseEvent event) {
-        SessionHelper.clearUserId(); AgentSession.clear();
+        SessionHelper.clearUserId();
         try {
             ToDoListApplication.setRoot("login", "Login", false);
         } catch (IOException e) {
@@ -392,8 +387,4 @@ public class KategoriController implements Initializable {
             });
         }
     }
-
-    @FXML private void handleAgentClick(javafx.scene.input.MouseEvent event) { ShellSupport.agent(); }
-
-    @FXML private void handleLogClick(javafx.scene.input.MouseEvent event) { ShellSupport.activity(); }
 }

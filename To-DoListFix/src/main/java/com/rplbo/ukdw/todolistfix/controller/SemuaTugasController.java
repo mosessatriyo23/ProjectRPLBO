@@ -129,7 +129,7 @@ public class SemuaTugasController implements Initializable, SearchableController
     }
 
     @FXML private void handleLogoutClick(MouseEvent event) {
-        SessionHelper.clearUserId(); AgentSession.clear();
+        SessionHelper.clearUserId();
         try {
             ToDoListApplication.setRoot("login", "Login", false);
         } catch (IOException e) {
@@ -151,7 +151,7 @@ public class SemuaTugasController implements Initializable, SearchableController
         kolomAksiSelesai.setCellFactory(param -> new TableCell<Task, Void>() {
             private final Button btnSelesaikan = new Button("Selesai");
             {
-                btnSelesaikan.getStyleClass().addAll("btn-success", "btn-sm");
+                btnSelesaikan.getStyleClass().add("btn-primary");
                 btnSelesaikan.setOnAction(event -> {
                     if (getIndex() >= 0 && getIndex() < getTableView().getItems().size()) {
                         Task task = getTableView().getItems().get(getIndex());
@@ -287,42 +287,15 @@ public class SemuaTugasController implements Initializable, SearchableController
             status.setCellValueFactory(cellData -> {
                 Task task = cellData.getValue();
                 if (task == null) return new SimpleStringProperty("");
-                return new SimpleStringProperty(task.isPrioritas() ? "Prioritas" : "Normal");
-            });
-            status.setCellFactory(col -> new TableCell<Task, String>() {
-                private final Label badge = new Label();
-                @Override
-                protected void updateItem(String item, boolean empty) {
-                    super.updateItem(item, empty);
-                    setText(null);
-                    if (empty || item == null || item.isEmpty()) { setGraphic(null); return; }
-                    badge.setText(item);
-                    badge.getStyleClass().setAll("label", "badge", "Prioritas".equals(item) ? "badge-amber" : "badge-slate");
-                    setGraphic(badge);
-                }
+                return new SimpleStringProperty(task.isPrioritas() ? "★ Prioritas" : "Normal");
             });
         }
-    }
-
-    private static Button iconButton(String svgPath, String tooltip, boolean danger) {
-        javafx.scene.shape.SVGPath glyph = new javafx.scene.shape.SVGPath();
-        glyph.setContent(svgPath);
-        glyph.getStyleClass().add("btn-glyph");
-        glyph.setScaleX(0.7);
-        glyph.setScaleY(0.7);
-        Button button = new Button();
-        button.setGraphic(glyph);
-        button.getStyleClass().add("btn-icon");
-        if (danger) button.getStyleClass().add("btn-icon-danger");
-        button.setTooltip(new Tooltip(tooltip));
-        button.setAccessibleText(tooltip);
-        return button;
     }
 
     private void setupEditAndDeleteButtons() {
         if (edit != null) {
             edit.setCellFactory(tc -> new TableCell<Task, Void>() {
-                private final Button btn = iconButton("M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4", "Edit tugas", false);
+                private final Button btn = new Button("✎");
                 {
                     btn.setOnAction(e -> {
                         if (getIndex() >= 0 && getIndex() < getTableView().getItems().size()) {
@@ -330,13 +303,14 @@ public class SemuaTugasController implements Initializable, SearchableController
                             editTask(task);
                         }
                     });
+                    btn.setStyle("-fx-background-color: transparent; -fx-padding: 2 5 2 5; -fx-font-size: 14px;");
                 }
                 @Override protected void updateItem(Void item, boolean empty) { super.updateItem(item, empty); setGraphic(empty ? null : btn); }
             });
         }
         if (hapus != null) {
             hapus.setCellFactory(tc -> new TableCell<Task, Void>() {
-                private final Button btn = iconButton("M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13", "Hapus tugas", true);
+                private final Button btn = new Button("🗑");
                 {
                     btn.setOnAction(e -> {
                         if (getIndex() >= 0 && getIndex() < getTableView().getItems().size()) {
@@ -344,6 +318,7 @@ public class SemuaTugasController implements Initializable, SearchableController
                             hapusTugasDariDb(task);
                         }
                     });
+                    btn.setStyle("-fx-background-color: transparent; -fx-padding: 2 5 2 5; -fx-font-size: 14px; -fx-text-fill: red;");
                 }
                 @Override protected void updateItem(Void item, boolean empty) { super.updateItem(item, empty); setGraphic(empty ? null : btn); }
             });
@@ -530,8 +505,4 @@ public class SemuaTugasController implements Initializable, SearchableController
             );
         }
     }
-
-    @FXML private void handleAgentClick(javafx.scene.input.MouseEvent event) { ShellSupport.agent(); }
-
-    @FXML private void handleLogClick(javafx.scene.input.MouseEvent event) { ShellSupport.activity(); }
 }
